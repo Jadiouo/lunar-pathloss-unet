@@ -1,0 +1,7 @@
+# Pinned to the environment used for training and for the measurements (Python 3.13.16, Linux x86_64).
+# numpy 2.5.5 needs Python 3.12 or newer. Inference imports only these three packages (torch, numpy, PyYAML); training needs nothing else either.
+# torch 2.11.0 was the CUDA 13.0 build (2.11.0+cu130). If the evaluation machine's driver cannot run CUDA 13.0, install the same
+# torch version from the CUDA 12.x wheel index; the model uses plain convolutions, norm layers and bilinear upsampling only.
+torch==2.11.0
+numpy==2.5.5
+PyYAML==6.0.4

@@ -1,0 +1,10 @@
+# P16：415 專用加寬 + 規則 1+2（f2g_sep415w_txzreg）+ 穿越夾角通道（cross_angle，6 通道）+ 帶號接收面入射角（rx_facet，2 通道）。
+# 415 的陰影是直射線穿過地形的透射，每次穿越的損耗由射線與地表的夾角決定；
+# 事後小網路加這兩組通道：陰影 MSE −14.6%、415 整體 2.429 → 2.307。通道定義與 D4／快取：開發筆記（未公開）。
+# 逐像素粗估那一層（pixel_prior）也吃這些通道（損耗和夾角幾乎是相加關係），所以 head.features 多列兩個；其餘與底相同。
+# 底：P12-sep415w-txzreg（20 epoch）。cache_quant 沒開（預設 none）：新通道在 scr_train 21852 筆約 22.9 GB（float16）／11.5 GB（uint8，cache_quant: uint8）。
+base: f2g_sep415w_txzreg.yaml
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw, clearance_fine, cross_angle, rx_facet]
+head:
+  params:
+    features: [logdist3d, los, clearance, obst_count_raw, horizon_margin, incidence_cos, cross_angle, rx_facet]

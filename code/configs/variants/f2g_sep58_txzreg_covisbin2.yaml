@@ -1,0 +1,4 @@
+# S21 備案：同 f2g_sep58_txzreg_covisbin，但再依「取樣點地表法向與取樣點→發射器的夾角餘弦」≥0.1／<0.1 分兩箱（covis_bin2，12 通道；lp27/covisbin.py）。
+# 只有在 covis_bin 的結果值得往下追時才用；快取在 scr_train 約 34 GB（float16），整包約 57 GB。
+base: f2g_sep58_txzreg_covisfar.yaml
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw, clearance_fine, covis_bin2]

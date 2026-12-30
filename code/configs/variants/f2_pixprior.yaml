@@ -1,0 +1,5 @@
+# 第四關全量確認用的名字：h060 像素級先驗 + f2 特徵包（backlog 102、101、007、014、004）。
+# 內容等於 kaggle/jobs/p1_x3.yaml 的「h060_pixprior.yaml + --set features=[…]」（tests/test_f2_pixprior_config.py 用解析後的 config 比對）。
+# 不含任何快取儲存格式的開關（cache_quant／cache_prewarm 都是預設）；要用 uint8 快取加預熱改用 f2_pixprior_u8.yaml。
+base: h060_pixprior.yaml
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw]

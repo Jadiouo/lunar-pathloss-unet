@@ -1,0 +1,51 @@
+# B1（篩選的底）：自寫 U-Net、輸入加幾何特徵、兩個頻段共享 backbone、輸出 2 通道。
+# 確切設定在流程跑通、量過速度後定案（見 開發筆記（未公開））；epochs 由實驗覆寫。
+seed: 0
+bands: ["415", "58"]
+band_cond: false
+features: [hm_rel, tx_gauss, logdist3d, los, clearance]
+target_norm: official
+
+epochs: 30
+batch_size: 16
+amp: true
+eval_every: 0       # 0 = 只在訓練結束時評一次；最後一個 epoch 的數字才是報告與比較用的數字
+eval_at: [0.5]      # 另外在訓練到一半時評一次（看趨勢用）
+
+model:
+  name: unet
+  widths: [32, 64, 128, 256, 512]
+  blocks: 2
+  norm: batch
+  act: relu
+  bottleneck_dilations: [1]
+  upsample: bilinear
+  head_act: none
+  out_bias_init: 0.0
+
+loss:
+  name: masked_mse
+  band_weights: [1.0, 1.0]
+
+optimizer:
+  name: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 0.0
+
+schedule:
+  name: onecycle
+  pct_start: 0.3
+  step_on: iter
+
+ema:
+  enabled: false
+
+augment:
+  d4: true
+
+data:
+  resolution: 256
+  train_subset: scr_train
+  eval_subsets: [scr_holdout]
+  preload: auto

@@ -1,0 +1,6 @@
+# 5.8 GHz 邊界實驗：規則 1 + 規則 2（發射器相對高度圖的次像素偏移與標籤接收點映射，只作用在射線類特徵）。
+# 發射器在 (A·row + A, A·col)、接收點在 (1/3 + B·i, 1/3 + B·j)，A = (N-1)/N、B = (N-2+1/3)/(N-1)，N = 256（見 features.tx_origin）。
+# 其餘與 f2g_sep58_txz 相同。
+base: f2g_sep58_region.yaml
+feature_params:
+  tx_z_mode: floor_next3_reg

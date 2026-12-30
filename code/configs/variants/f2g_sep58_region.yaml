@@ -1,0 +1,12 @@
+# 邊界加權 loss 實驗的底（只訓練 5.8 GHz、f2g：f2 特徵包 + clearance_fine、發射端 2.6 m、像素級先驗 head、讀檔預讀）。
+# 權重值不寫在這裡（預設 1.0 = 關閉，和沒有區域加權的 f2g sep58 逐位元相同）；實驗時用 --set 覆寫：
+#   --set loss.region_boundary_weight=4 --set loss.region_nlos_weight=1.5
+# 區域 = 評估分組的 los_boundary（邊界帶，兩側都算）與 nlos；重疊取乘積；只作用在 region_bands（見 開發筆記（未公開））。
+# 底：f2_pixprior_pf.yaml；等價的命令列：--set bands=["58"] --set 'features=[…,obst_count_raw,clearance_fine]' --set feature_params.tx_height=2.6
+base: f2_pixprior_pf.yaml
+bands: ["58"]
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw, clearance_fine]
+feature_params:
+  tx_height: 2.6
+loss:
+  region_bands: ["58"]

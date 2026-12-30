@@ -1,0 +1,11 @@
+file  sha256  MiB  bands  epochs  seed  train_subset
+415_s0.pt  a996366e26091d35eea15975ac85ae15203f4996b0842790028d9e371cac5f86  42.0  415  70  0  train_plus_val
+415_s1.pt  cfcaffd96d7bf1a1daf9297a955ab22930d5478465c5a85fa5a3cde3c3ab8fc8  42.0  415  70  1  train_plus_val
+415_s2.pt  6a4db05c21492261faa1f1a7b00f4b076b3957fc0dbe543fc16ec2ad1f3a8857  42.0  415  70  2  train_plus_val
+415_s3.pt  f33d178a18701e85ae20c15dffe3d17d9d7dafc0f61729372de70267540b4773  42.0  415  70  3  train_plus_val
+415_s4.pt  b2ef409507e1d220969551b7e6b4b209b82ebd9565bf0e33519b73974c9409ba  42.0  415  70  4  train_plus_val
+58_ds3r_s0.pt  daf0a006b17f151784f155fdd93a2dc89b803188a6fb5ed5fc42c82d8da4cdc9  42.0  58  40  0  train_plus_val
+58_ds3r_s1.pt  bcb7cbfbda30e2de6c2e188e77beb2f81712d01f4f35527814913036a99a9e2f  42.0  58  40  1  train_plus_val
+58_ds3r_s2.pt  fbdd6e12194b15e1225acfa5e123e4ea188586cc18371b53acc83c5e8b96508d  42.0  58  40  2  train_plus_val
+58_ds3r_s3.pt  a8daadec60236dca72c7bcc94f4e33eff490f241998ed1bd1565c0ca2a7f34a0  42.0  58  70  3  train_plus_val
+58_ds3r_s4.pt  408f9b5d32c831bfe34bca8f0fe35f6e681f38e89c7d239d7f0370ca7d2cb5ac  42.0  58  70  4  train_plus_val

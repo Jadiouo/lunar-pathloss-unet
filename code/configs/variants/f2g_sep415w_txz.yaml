@@ -1,0 +1,11 @@
+# 415 專用加寬模型（P4-sep415-wide 的結構：f2_pixprior_pf + bands=["415"] + f2g 特徵包 + model.widths=[48,96,192,384,768]）
+# + 規則 1 發射端高度（feature_params.tx_z_mode=floor_next3）。f2g 特徵與 f2g_sep58_region 相同（clearance_fine 在內、發射端 2.6 m 給便宜特徵）。
+# 注意：沒有 loss.region_bands（415 專用，不做區域加權）。
+base: f2_pixprior_pf.yaml
+bands: ["415"]
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw, clearance_fine]
+feature_params:
+  tx_height: 2.6
+  tx_z_mode: floor_next3
+model:
+  widths: [48, 96, 192, 384, 768]

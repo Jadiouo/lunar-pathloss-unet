@@ -1,0 +1,8 @@
+# f2_pixprior + 讀檔預讀與並行（P2a 用：資料順序與 P1 完全相同，shuffle_block=0；輸入的值與 float16 快取完全相同，只改讀檔的時機）。
+# cache_prefetch=16：背景讀檔提前 16 個 batch，對接下來 16 個 batch 的樣本在特徵快取檔與 mmap 資料（高度圖、目標、遮罩）下
+# posix_fadvise(WILLNEED)；cache_readers=3：3 條執行緒同時讀檔，磁碟佇列深度 > 1。
+base: f2_pixprior.yaml
+data:
+  shuffle_block: 0
+  cache_prefetch: 16
+  cache_readers: 3

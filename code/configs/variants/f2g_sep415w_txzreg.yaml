@@ -1,0 +1,4 @@
+# 415 專用加寬 + 規則 1+2（tx_z_mode=floor_next3_reg）。其餘與 f2g_sep415w_txz 相同。
+base: f2g_sep415w_txz.yaml
+feature_params:
+  tx_z_mode: floor_next3_reg

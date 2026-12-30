@@ -1,0 +1,8 @@
+# S23：同 f2g_sep58_txzreg_covisbin2，但 covis_bin2 換成 covis_ds3r（18 通道）= 三環（48–96、96–192、192–384 px）× 距離 3 箱 × 鏡面箱 2
+# （lp27/covisbin3.py；S22 報告的 F_ds3r：CPU 事後檢驗相對 bin2 再降 +9.65%，15 個種子×折全正，最強）。鏡面箱：n·ĥ >= 0.1，ĥ = 單位化(û_tx + û_rx)。
+# 鏡面箱同時用發射端與接收端方向（半向量）。全部仍是 0/1 門檻計數，沒有權重。
+# 快取：cache_quant=uint8_sel 只讓 covis_ds3r 存 uint8（其他特徵的快取檔名與簽章不變，既有快取照用）。scr_train 21852 筆 25.8 GB（uint8）；fp16 要 51.6 GB。
+base: f2g_sep58_txzreg_covisbin2.yaml
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw, clearance_fine, covis_ds3r]
+data:
+  cache_quant: uint8_sel

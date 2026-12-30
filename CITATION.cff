@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Lunar pathloss U-Net: Lexxxxx entry to the First Lunar Pathloss Radio Map Prediction Challenge"
+version: "1.0"
+repository-code: "https://github.com/Jadiouo/lunar-pathloss-unet"
+authors:
+  - family-names: Ho
+    given-names: Hao-Ting
+license: MIT
+date-released: 2026-12-30

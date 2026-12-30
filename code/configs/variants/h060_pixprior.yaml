@@ -1,0 +1,9 @@
+# backlog 060：像素級先驗的殘差。1x1 卷積小網路看逐像素射線特徵給粗估，骨幹學殘差；粗估另有輔助 loss（0.5）
+base: ../base/b1_unet_geo.yaml
+head:
+  name: pixel_prior
+  params:
+    features: [logdist3d, los, clearance, obst_count_raw, horizon_margin, incidence_cos]
+    prior_bias_init: 0.3
+    detach_prior: false
+    prior_loss_weight: 0.5

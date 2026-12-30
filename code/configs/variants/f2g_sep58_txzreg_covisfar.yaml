@@ -1,0 +1,7 @@
+# P16：5.8 GHz + 規則 1+2（f2g_sep58_txzreg）+ 遠環二階可見度（covis_far：48–96、96–192 px 兩環，2 通道）。
+# 5.8 的陰影能量來自「50–200 m 外被照亮、而且這個點看得到的地表」的漫散射；現有 covis（近環 ≤16 px、中環 ≤64 px）大多落在沒有訊號的範圍
+# （事前分析：只給 48 px 內 5 環 = 對照，只給 48–192 px 兩環 ≈ 全部 7 環）。定義與 D4／快取：開發筆記（未公開）。
+# covis_far 只進骨幹輸入（像素級先驗 head 的 features 不動，和 f2g_covis_proxy 的做法相同）。
+# 底：P11-sep58-txzreg。cache_quant 沒開：新通道在 scr_train 21852 筆約 5.7 GB（float16）／2.9 GB（uint8）。
+base: f2g_sep58_txzreg.yaml
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw, clearance_fine, covis_far]

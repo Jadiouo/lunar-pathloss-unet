@@ -6,3 +6,4 @@ __pycache__/
 .scratch/
 outputs/
 .pytest_cache/
+*.so

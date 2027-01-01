@@ -1,0 +1,7 @@
+# On top of code/requirements.txt. Post-competition research only.
+# meshgeo.py and meshleak.py (also need a C compiler for leakstep.c):
+pydelatin==0.4.0
+open3d==0.20.0
+scipy==1.17.1
+# resimulate.py needs its own environment, because the dataset was made with numpy < 2. We used Python 3.12:
+# pip install sionna-rt==1.1.0 numpy==1.26.4 scipy==1.17.1 open3d==0.20.0 pydelatin==0.4.0

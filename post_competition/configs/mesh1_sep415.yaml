@@ -1,0 +1,7 @@
+# POST-COMPETITION research, not part of the entry. 415 MHz recipe of the entry (f2g_sep415w_txzreg_cross.yaml) with
+# cross_angle + rx_facet (regular grid) replaced by mesh_geo (reconstructed mesh).
+base: f2g_sep415w_txzreg.yaml
+features: [hm_rel, tx_gauss, logdist3d, los, clearance, profile_gap, eff_height, horizon_margin, incidence_cos, obst_count_raw, clearance_fine, mesh_geo]
+head:
+  params:
+    features: [logdist3d, los, clearance, obst_count_raw, horizon_margin, incidence_cos, mesh_geo]

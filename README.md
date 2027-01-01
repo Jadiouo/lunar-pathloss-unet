@@ -77,6 +77,10 @@ To retrain all ten networks: `bash code/train.sh --data-root <data dir> --out-di
 
 `python tests/test_smoke.py` checks the pipeline on synthetic terrain, without the dataset or the weights.
 
+## After the competition
+
+**Not part of the entry.** Once the final leaderboard was out, we looked into where our own remaining error came from. At 415 MHz, part of it traces back to the simulator's terrain mesh and to a ray offset of about 1 cm inside the simulator. Giving the same network that information lowers its validation error from 2.220 to 1.527 dB (one network, one seed). Our method for this very likely falls under what the competition rules ban, so it was not an option for the entry. We do not know how other teams reached their scores. Code and results are in [post_competition/](post_competition/README.md).
+
 ## Limitations
 
 - The transmitter-height rule is a detail of this simulation, not of real lunar terrain.

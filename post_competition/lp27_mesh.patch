@@ -1,0 +1,61 @@
+POST-COMPETITION research, not part of the entry. Applied to a copy of code/ by train_mesh.sh.
+
+diff --git a/code/lp27/featcache.py b/code/lp27/featcache.py
+index 8309429..453a74f 100644
+--- a/code/lp27/featcache.py
++++ b/code/lp27/featcache.py
+@@ -104,7 +104,8 @@ def code_sig() -> str:
+     return _CODE_SIG
+ 
+ 
+-_FEATURE_FILES = {"covis": "covis.py", "covis_far": "covis.py", "covis_far3": ("covis.py", "covis3.py"), "covis_bin": ("covis.py", "covisbin.py"), "covis_bin2": ("covis.py", "covisbin.py"), "fresnel_nu": "fresnel.py",
++_FEATURE_FILES = {"mesh_geo": "meshgeo.py", "mesh_leak": ("meshgeo.py", "meshleak.py", "leakstep.c"),      # POST-COMPETITION
++                  "covis": "covis.py", "covis_far": "covis.py", "covis_far3": ("covis.py", "covis3.py"), "covis_bin": ("covis.py", "covisbin.py"), "covis_bin2": ("covis.py", "covisbin.py"), "fresnel_nu": "fresnel.py",
+                    "covis_ring3bin": ("covis.py", "covis3.py", "covisbin.py", "covisbin3.py"), "covis_ds3r": ("covis.py", "covis3.py", "covisbin.py", "covisbin3.py")}   # 特徵邏輯在 code_sig 以外的檔案：該檔內容進這個特徵自己的簽章（其他特徵的快取不受影響）
+ _FEATURE_SIG: dict = {}
+ 
+@@ -189,13 +190,16 @@ QUANT_SPECS = {
+     # S22／S23：每個通道 = 整環面積的比例，各環各距離箱的兩個朝向（鏡面）箱加總 <= 1，所以 (0, 1) 是硬上限（不是從資料挑的）：
+     # 步長 1/255，最大捨入誤差 1/510 = 0.00196（和 S22 事後檢驗的 _q8 同一個量化）。0 精確落在格點上（沒有取樣點／全暗的像素還原後仍是 0）。
+     "covis_ring3bin": [(0.0, 1.0)] * 18,
++    # POST-COMPETITION
++    "mesh_geo": [(0.0, 1.0), (-1.0, 1.0), (-1.0, 1.0), (-1.0, 0.0), (-1.0, 0.0), (-2.0, 0.0), (-1.0, 0.0), (0.0, 2.0)],
++    "mesh_leak": [(-1.0, 0.2), (-1.0, 0.2), (-1.0, 0.1), (-1.0, 0.0)],
+     "covis_ds3r": [(0.0, 1.0)] * 18,                                    # 鏡面箱（半向量門檻計數）
+ }
+ # cache_quant=uint8_sel 時才量化的特徵（逐特徵白名單）。目的：只讓新的三環 covis 特徵用 uint8，其他特徵（clearance、clearance_fine、covis_far、
+ # covis_bin2、cross_angle……）維持 float16——它們的快取檔名與簽章和 cache_quant=none 逐位元相同（不會觸發重建）；
+ # 全域 uint8 會量化所有 QUANT_SPECS 裡的特徵（clearance.0 的值集中在 0.04、範圍卻是 [-1, 1]，誤差過大，開發筆記（未公開））。
+ # 白名單裡的特徵必須在 QUANT_SPECS 裡有自己的範圍（模組載入時檢查）。
+-QUANT_SELECT = ("covis_ring3bin", "covis_ds3r")
++QUANT_SELECT = ("covis_ring3bin", "covis_ds3r", "mesh_geo", "mesh_leak")
+ assert all(n in QUANT_SPECS for n in QUANT_SELECT), "QUANT_SELECT 的特徵要有 QUANT_SPECS"
+ 
+ 
+diff --git a/code/lp27/features_extra.py b/code/lp27/features_extra.py
+index 4a73e4f..21a2521 100644
+--- a/code/lp27/features_extra.py
++++ b/code/lp27/features_extra.py
+@@ -124,6 +124,9 @@ _SPECS = [
+     # covis_bin2 再按「取樣點地表法向與取樣點→發射器的夾角餘弦」≥0.1／<0.1 分兩箱（12 通道）。只計數／面積比例，不乘權重。D4 純量場。
+     FeatureSpec("covis_bin", 6, "ray", cost="ray", params=RAY_PARAMS + COVIS_FAR_PARAMS),
+     FeatureSpec("covis_bin2", 12, "ray", cost="ray", params=RAY_PARAMS + COVIS_FAR_PARAMS),
++    # POST-COMPETITION: geometry on the reconstructed mesh (meshgeo.py) and shifted straight-ray counts (meshleak.py)
++    FeatureSpec("mesh_geo", 8, "ray", cost="ray", params=RAY_PARAMS),
++    FeatureSpec("mesh_leak", 4, "ray", cost="ray", params=RAY_PARAMS),
+     # 菲涅耳—基爾霍夫繞射參數 ν_max（lp27/fresnel.py）：[415 MHz, 5.775 GHz]，ν/2 截到 [-2, 2]；只有幾何量 ν，沒有繞射損失；D4 純量場。
+     FeatureSpec("fresnel_nu", 2, "ray", cost="ray", params=RAY_PARAMS + ("fresnel_nu_scale",)),
+ ]
+@@ -497,6 +500,12 @@ def compute_extra_features(hm, tx_rc, names, cfg=None, los=None) -> torch.Tensor
+         elif n == "covis_far":
+             lm = core["los"].reshape(B, H, W) if los is None else torch.as_tensor(los, device=dev).reshape(B, H, W)
+             chans.append(_cv.covis_reach(hm, lm, rx_h, px, int(_get(cfg, "covis_n_dir", _cv.COVIS_N_DIR)), chunk))
++        elif n in ("mesh_geo", "mesh_leak"):      # POST-COMPETITION
++            from . import meshgeo, meshleak
++            import numpy as np
++            mod = meshgeo if n == "mesh_geo" else meshleak
++            maps = mod.batch(hm.cpu().numpy(), r0.tolist(), c0.tolist(), z_tx.tolist())
++            chans.append(torch.from_numpy(np.stack(maps)).to(dev))
+         elif n == "covis_far3":
+             lm = core["los"].reshape(B, H, W) if los is None else torch.as_tensor(los, device=dev).reshape(B, H, W)
+             chans.append(_cv3.covis_reach3(hm, lm, rx_h, px, int(_get(cfg, "covis_n_dir", _cv.COVIS_N_DIR)), chunk))
